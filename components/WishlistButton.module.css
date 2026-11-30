@@ -1,0 +1,60 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btnRow {
+  display: flex;
+  gap: 12px;
+}
+
+.btnWishlist {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background-color: #000;
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.btnWishlist:hover {
+  border-color: var(--text);
+}
+
+.btnWishlistActive {
+  background-color: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+
+.btnBuy {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: var(--accent);
+  color: #000;
+  border: none;
+  transition: background-color 0.15s;
+}
+
+.btnBuy:hover {
+  background-color: #e4e4e7;
+}
+
+.alert {
+  font-size: 12px;
+  background-color: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted-light);
+  padding: 10px 14px;
+  border-radius: 6px;
+  text-align: center;
+}
