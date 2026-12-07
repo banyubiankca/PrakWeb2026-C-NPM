@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "EventKampus API - Modul 4",
+    "_postman_id": "a7f3c9b1-4b2e-4f19-9a11-202612070001",
+    "description": "Koleksi pengujian lengkap Route Handlers CRUD (/api/events dan /api/events/[id]) untuk Tugas Terstruktur Modul 4.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET Semua Event (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events"]
+        }
+      }
+    },
+    {
+      "name": "2. GET Cari & Filter Event (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events?cari=workshop&kategori=Workshop",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events"],
+          "query": [
+            { "key": "cari", "value": "workshop" },
+            { "key": "kategori", "value": "Workshop" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. GET Detail Event ID 1 (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events", "1"]
+        }
+      }
+    },
+    {
+      "name": "4. GET Detail Event Fiktif ID 999 (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events", "999"]
+        }
+      }
+    },
+    {
+      "name": "5. POST Tambah Event Baru (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"Kuliah Umum Cloud & DevOps\",\n  \"kategori\": \"Seminar\",\n  \"tanggal\": \"2027-01-12\",\n  \"lokasi\": \"Auditorium Utama\",\n  \"kuota\": 200\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/events",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events"]
+        }
+      }
+    },
+    {
+      "name": "6. POST Validasi Input Kosong / Kuota 0 (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"\",\n  \"kategori\": \"Seminar\",\n  \"tanggal\": \"\",\n  \"lokasi\": \"\",\n  \"kuota\": 0\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/events",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events"]
+        }
+      }
+    },
+    {
+      "name": "7. PATCH Ubah Status & Kuota Event ID 1 (200 OK)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dibuka\": false,\n  \"kuota\": 175\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/events/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events", "1"]
+        }
+      }
+    },
+    {
+      "name": "8. PATCH Validasi Kuota <= 0 (400 Bad Request)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kuota\": -10\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/events/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events", "1"]
+        }
+      }
+    },
+    {
+      "name": "9. PATCH Event Fiktif ID 999 (404 Not Found)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dibuka\": false\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/events/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events", "999"]
+        }
+      }
+    },
+    {
+      "name": "10. DELETE Hapus Event ID 3 (200 OK)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events/3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events", "3"]
+        }
+      }
+    },
+    {
+      "name": "11. DELETE Event Fiktif ID 999 (404 Not Found)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events", "999"]
+        }
+      }
+    }
+  ]
+}
