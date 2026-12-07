@@ -1,39 +1,22 @@
-# GameVault — Tugas Terstruktur 3 (Next.js 16)
+# Praktikum Web 2026 — Kelas C
 
-Platform web katalog game digital bertema minimalis monokrom (hitam & putih) yang dibangun menggunakan **Next.js 16 App Router**, **React 19**, **Tailwind CSS v4**, dan **TypeScript**.
+Kumpulan proyek dan tugas Praktikum Web yang disusun terstruktur berdasarkan pertemuan.
 
-Dibuat oleh:
-* **Nama**: Rafli Tya Rahman (Raflitya)
-* **NIM**: 243040095
-* **Kelas**: C
-* **Repositori GitHub**: [https://github.com/raflitya/PrakWeb2026_C_243040095](https://github.com/raflitya/PrakWeb2026_C_243040095)
+## Struktur Direktori
 
----
+| Pertemuan | Folder Proyek | Topik / Aplikasi | Teknologi |
+|---|---|---|---|
+| **Pertemuan 1** | [`Pertemuan1/praktikum-web-modul1`](Pertemuan1/praktikum-web-modul1) | Pengenalan React (`KartuProfil`, `PortoMini`) | React, Vite |
+| **Pertemuan 2** | [`Pertemuan2/praktikum-web-modul2`](Pertemuan2/praktikum-web-modul2) | Komponen, Props, State & Form (`FormTransaksi`, `RingkasanKeuangan`, dll.) | React, Vite |
+| **Pertemuan 3** | [`Pertemuan3/praktikum-web-modul3-tugas`](Pertemuan3/praktikum-web-modul3-tugas) | Routing, Layout & Dynamic Route (`GameVault`) | Next.js 16, React 19 |
+| **Pertemuan 4** | [`Pertemuan4/event-kampus-modul4`](Pertemuan4/event-kampus-modul4) | Data Fetching & Route Handlers CRUD (`EventKampus`) | Next.js 16, React 19, Tailwind CSS |
 
-## 🎯 Pemenuhan Rubrik Penilaian (Sangat Baik 85 - 100)
-1. **Root Layout & Active Link**:
-   * Root Layout (`app/layout.tsx`) membungkus seluruh aplikasi.
-   * Active Link dinamis menggunakan `usePathname()` pada `components/Navbar.tsx` dengan highlight kontras putih.
-2. **Minimal 3 Halaman Statis**:
-   * `/` (Beranda)
-   * `/about` (Tentang Pengembang & Rubrik)
-   * `/contact` (Pusat Bantuan & FAQ)
-3. **Nested Layout**:
-   * `app/games/layout.tsx` membungkus seluruh sub-katalog game dengan sub-header khusus direktori.
-4. **Dynamic Route `[id]` dengan `await params` & `notFound()`**:
-   * `app/games/[id]/page.tsx` memproses parameter rute secara asinkron (`const { id } = await params;`) dan memanggil `notFound()` saat ID tidak valid.
-5. **Custom Not Found Pages**:
-   * `app/not-found.tsx` dan `app/games/[id]/not-found.tsx` bertema monokrom.
-6. **Server vs Client Component**:
-   * Direktif `'use client'` hanya diisolasi pada komponen interaktif (`Navbar.tsx`, `GameFilter.tsx`, `WishlistButton.tsx`). Seluruh halaman rute utama tetap berupa Server Components.
+## Cara Menjalankan Proyek
 
----
-
-## 🚀 Cara Menjalankan
+Masuk ke salah satu folder pertemuan, instal dependensi, lalu jalankan development server:
 
 ```bash
-cd praktikum-web-modul3
+cd Pertemuan4/event-kampus-modul4
+npm install
 npm run dev
 ```
-
-Akses aplikasi di browser: **http://localhost:3000**
